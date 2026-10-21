@@ -1,12 +1,15 @@
 import { Globe, Star } from 'lucide-react'
 import { recordOpen } from '../../api/linksApi'
 import { MetadataStatus } from '../../api/types'
-import type { LinkListItem } from '../../api/types'
+import type { Folder, LinkListItem } from '../../api/types'
 import { ActionMenu } from '../../components/ActionMenu'
+import { FolderIcon } from '../../components/FolderIcon'
 import { formatRelative } from './labels'
 
 interface LinkRowProps {
   link: LinkListItem
+  /** Папка ссылки от корня; пусто — не показывать (нет папки или это текущая папка). */
+  folderTrail: Folder[]
   onOpenDetail: () => void
   onToggleFavorite: () => void
   onMove: () => void
@@ -15,10 +18,12 @@ interface LinkRowProps {
   onDelete: () => void
   onTagClick: (tag: string) => void
   onDomainClick: (domain: string) => void
+  onFolderClick: (folderId: string) => void
 }
 
 export function LinkRow({
   link,
+  folderTrail,
   onOpenDetail,
   onToggleFavorite,
   onMove,
@@ -27,6 +32,7 @@ export function LinkRow({
   onDelete,
   onTagClick,
   onDomainClick,
+  onFolderClick,
 }: LinkRowProps) {
   const title = link.title?.trim() || link.url
 
@@ -71,6 +77,19 @@ export function LinkRow({
           <button type="button" className="link-chip" onClick={() => onDomainClick(link.domain)}>
             {link.domain}
           </button>
+          {folderTrail.length > 0 && (
+            <span className="link-folder">
+              <FolderIcon icon={folderTrail[folderTrail.length - 1].icon} size={12} />
+              {folderTrail.map((folder, index) => (
+                <span key={folder.id}>
+                  {index > 0 && <span className="crumb-sep">/</span>}
+                  <button type="button" className="link-chip" onClick={() => onFolderClick(folder.id)}>
+                    {folder.name}
+                  </button>
+                </span>
+              ))}
+            </span>
+          )}
           {link.tags.map((tag) => (
             <button key={tag} type="button" className="link-chip link-tag" onClick={() => onTagClick(tag)}>
               #{tag}

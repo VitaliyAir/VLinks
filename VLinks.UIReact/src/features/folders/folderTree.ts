@@ -41,14 +41,49 @@ export function collectSubtreeIds(folders: Folder[], rootId: string): Set<string
   return ids
 }
 
-// "Работа / .NET" — путь папки для списка выбора.
-export function folderPath(folders: Folder[], id: string): string {
+// Папки от корня до указанной включительно — для хлебных крошек.
+export function folderTrail(folders: Folder[], id: string): Folder[] {
   const byId = new Map(folders.map((folder) => [folder.id, folder]))
-  const parts: string[] = []
+  const trail: Folder[] = []
   let current = byId.get(id)
   while (current) {
-    parts.unshift(current.name)
+    trail.unshift(current)
     current = current.parentId ? byId.get(current.parentId) : undefined
   }
-  return parts.join(' / ')
+  return trail
+}
+
+// "Работа / .NET" — путь папки для списка выбора.
+export function folderPath(folders: Folder[], id: string): string {
+  return folderTrail(folders, id)
+    .map((folder) => folder.name)
+    .join(' / ')
+}
+
+export type FolderMatch =
+  | { kind: 'none' }
+  | { kind: 'found'; folder: Folder }
+  | { kind: 'notFound' }
+  | { kind: 'ambiguous' }
+
+const normalizePath = (value: string) => value.trim().replace(/\s*\/\s*/g, ' / ').toLowerCase()
+
+// Папка по тексту из строки сохранения, без учёта регистра: сначала полный путь ("Работа / .NET"),
+// потом просто имя — если папка с таким именем одна.
+export function resolveFolder(folders: Folder[], text: string): FolderMatch {
+  const needle = normalizePath(text)
+  if (needle === '') {
+    return { kind: 'none' }
+  }
+
+  const byPath = folders.find((folder) => normalizePath(folderPath(folders, folder.id)) === needle)
+  if (byPath) {
+    return { kind: 'found', folder: byPath }
+  }
+
+  const byName = folders.filter((folder) => folder.name.toLowerCase() === needle)
+  if (byName.length === 1) {
+    return { kind: 'found', folder: byName[0] }
+  }
+  return byName.length > 1 ? { kind: 'ambiguous' } : { kind: 'notFound' }
 }

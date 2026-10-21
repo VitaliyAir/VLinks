@@ -53,11 +53,6 @@ function App() {
     <div className="app">
       <header className="app-header">
         <div className="app-logo">VLinks</div>
-        <SaveLinkBar
-          folderId={section.kind === 'folder' ? section.folderId : null}
-          onSaved={handleLinksChanged}
-          notify={notify}
-        />
         <div className="app-user">
           <span>{auth.user?.profile.preferred_username}</span>
           <button type="button" onClick={() => void auth.signoutRedirect()}>
@@ -65,6 +60,15 @@ function App() {
           </button>
         </div>
       </header>
+
+      <div className="app-save">
+        <SaveLinkBar
+          folders={folders}
+          folderId={section.kind === 'folder' ? section.folderId : null}
+          onSaved={handleLinksChanged}
+          notify={notify}
+        />
+      </div>
 
       <div className="app-body">
         <FolderSidebar
@@ -80,6 +84,7 @@ function App() {
             folders={folders}
             version={linksVersion}
             onLinksChanged={handleLinksChanged}
+            onSelectSection={setSection}
             notify={notify}
           />
         </main>

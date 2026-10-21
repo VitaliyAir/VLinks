@@ -2,7 +2,10 @@
 
 @media (max-width: 768px) {
   .app-header { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem; }
-  .save-bar { order: 3; flex-basis: 100%; max-width: none; }
+  .app-save { padding: 0.5rem; }
+  .save-bar { flex-wrap: wrap; padding: 0.5rem; }
+  .save-bar-url { flex-basis: 100%; }
+  .save-bar-title, .save-bar-folder, .save-bar-tags { flex: 1 1 40%; }
   .app-body { flex-direction: column; }
   .sidebar { flex: none; border-right: none; border-bottom: 1px solid #e4e2de; max-height: 40vh; }
   .app-main { padding: 0.75rem 0.5rem; }

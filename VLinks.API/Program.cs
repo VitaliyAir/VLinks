@@ -37,8 +37,8 @@ builder.Services.AddDependencies(builder.Configuration);
 builder.Services.AddKeycloakAuthentication(builder.Configuration);
 builder.Services.AddKeycloakAuthorization(builder.Configuration);
 
-// Настоящий IP посетителя короткой ссылки за прокси (nginx/Docker). По умолчанию доверяем только loopback;
-// для Docker сеть прокси добавится в KnownNetworks вместе с UI.
+// Настоящий IP посетителя короткой ссылки за прокси. По умолчанию доверяем только loopback. В Docker короткие ссылки
+// идут прямо в API (опубликованный порт), а через nginx UI — только /api без IP, поэтому сеть Docker не доверяем.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;

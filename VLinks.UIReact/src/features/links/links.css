@@ -1,21 +1,60 @@
+/* Панель добавления ссылки во всю ширину, одной строкой; выделена светлой рамкой. */
 .save-bar {
   flex: 1 1 auto;
-  max-width: 640px;
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  background: #f7fdf9;
+  box-shadow: 0 1px 4px rgba(22, 101, 52, 0.08);
 }
 
 .save-bar input[type='text'] {
-  flex: 1;
-  min-width: 0;
   padding: 0.45rem 0.6rem;
   font: inherit;
   border: 1px solid #d1d5db;
   border-radius: 6px;
+  background: #fff;
+}
+
+/* Ширина по долям: адрес 4, название 2, папка и теги по 1; галочка и кнопка — по содержимому. */
+.save-bar-url {
+  flex: 4 1 0;
+  min-width: 10rem;
+}
+
+.save-bar-title {
+  flex: 2 1 0;
+  min-width: 8rem;
+}
+
+.save-bar-folder,
+.save-bar-tags {
+  flex: 1 1 0;
+  min-width: 6rem;
+}
+
+.save-bar .primary-button {
+  flex: none;
+  margin-left: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Светло-красный ластик; при наведении — насыщеннее. */
+.save-bar-clear {
+  flex: none;
+  color: #f87171;
+}
+
+.save-bar-clear:hover:not(:disabled) {
+  color: #dc2626;
 }
 
 .save-bar-short {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -155,6 +194,31 @@
 
 .link-tag {
   color: #15803d;
+}
+
+.link-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: #4b5563;
+}
+
+.crumb-sep {
+  margin: 0 0.25rem;
+  color: #9ca3af;
+}
+
+.crumb-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: #166534;
+  cursor: pointer;
+}
+
+.crumb-link:hover {
+  text-decoration: underline;
 }
 
 .link-star {

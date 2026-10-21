@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { errorText } from '../../api/errors'
 import {
@@ -14,6 +14,7 @@ import { MetadataStatus } from '../../api/types'
 import type { Folder, LinkListItem, LinksFilter, TagCount } from '../../api/types'
 import type { Notify } from '../../components/Notice'
 import { FolderPickerModal } from '../folders/FolderPickerModal'
+import { folderTrail } from '../folders/folderTree'
 import type { Section } from '../section'
 import { LinkDetailModal } from './LinkDetailModal'
 import { LinkRow } from './LinkRow'
@@ -28,6 +29,7 @@ interface LinkListProps {
   folders: Folder[]
   version: number
   onLinksChanged: () => void
+  onSelectSection: (section: Section) => void
   notify: Notify
 }
 
@@ -44,7 +46,7 @@ function sectionTitle(section: Section, folders: Folder[]): string {
   }
 }
 
-export function LinkList({ section, folders, version, onLinksChanged, notify }: LinkListProps) {
+export function LinkList({ section, folders, version, onLinksChanged, onSelectSection, notify }: LinkListProps) {
   const [search, setSearch] = useState('')
   const [appliedSearch, setAppliedSearch] = useState('')
   const [tag, setTag] = useState<string | null>(null)
@@ -149,10 +151,35 @@ export function LinkList({ section, folders, version, onLinksChanged, notify }: 
     void run(() => deleteLink(link.id), 'Ссылка удалена')
   }
 
+  const openFolder = (folderId: string) => onSelectSection({ kind: 'folder', folderId })
+
+  // Папку текущего раздела в строках не повторяем.
+  const rowTrail = (link: LinkListItem) =>
+    link.folderId && !(section.kind === 'folder' && section.folderId === link.folderId)
+      ? folderTrail(folders, link.folderId)
+      : []
+
+  const headingTrail = section.kind === 'folder' ? folderTrail(folders, section.folderId) : []
+
   return (
     <section className="link-list">
       <div className="link-list-header">
-        <h1>{sectionTitle(section, folders)}</h1>
+        <h1>
+          {headingTrail.length > 0
+            ? headingTrail.map((folder, index) =>
+                index < headingTrail.length - 1 ? (
+                  <Fragment key={folder.id}>
+                    <button type="button" className="crumb-link" onClick={() => openFolder(folder.id)}>
+                      {folder.name}
+                    </button>
+                    <span className="crumb-sep">/</span>
+                  </Fragment>
+                ) : (
+                  <span key={folder.id}>{folder.name}</span>
+                ),
+              )
+            : sectionTitle(section, folders)}
+        </h1>
         {totalCount > 0 && <span className="muted">Ссылок: {totalCount}</span>}
       </div>
 
@@ -194,6 +221,8 @@ export function LinkList({ section, folders, version, onLinksChanged, notify }: 
             <LinkRow
               key={link.id}
               link={link}
+              folderTrail={rowTrail(link)}
+              onFolderClick={openFolder}
               onOpenDetail={() => setDetailId(link.id)}
               onToggleFavorite={() => void run(() => setLinkFavorite(link.id, !link.isFavorite))}
               onMove={() => setMovingLink(link)}

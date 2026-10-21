@@ -125,8 +125,9 @@ namespace VLinks.Application.Links
             link.IsArchived = false;
             link.UpdatedAt = now;
 
-            // Заголовка нет — сервер скачает страницу сам.
-            var needsMetadata = string.IsNullOrWhiteSpace(link.Title);
+            // Нет заголовка или иконки — сервер скачает страницу сам. Заполняются только пустые поля,
+            // поэтому название, введённое пользователем, сохраняется.
+            var needsMetadata = string.IsNullOrWhiteSpace(link.Title) || string.IsNullOrWhiteSpace(link.FaviconUrl);
             if (needsMetadata)
             {
                 link.MetadataStatus = MetadataStatus.Pending;
