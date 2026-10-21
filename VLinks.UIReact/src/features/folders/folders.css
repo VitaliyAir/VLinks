@@ -1,0 +1,207 @@
+.sidebar {
+  flex: 0 0 250px;
+  padding: 0.75rem 0.5rem;
+  border-right: 1px solid #e4e2de;
+  background: #fafafa;
+  overflow-y: auto;
+}
+
+.sidebar-sections {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 1rem;
+}
+
+.sidebar-item,
+.folder-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #374151;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-item:hover,
+.folder-row:hover {
+  background: #f0efed;
+}
+
+.sidebar-item.active,
+.folder-row.active,
+.folder-row.active .folder-name {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.sidebar-folders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.sidebar-empty {
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.folder-tree,
+.folder-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.folder-row {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.folder-row .folder-name {
+  flex: 1;
+  padding-left: 0.2rem;
+}
+
+.folder-toggle {
+  flex: 0 0 22px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.folder-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-count {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Меню папки видно при наведении на строку или когда оно в фокусе. */
+.folder-row .action-menu {
+  visibility: hidden;
+}
+
+.folder-row:hover .action-menu,
+.folder-row .action-menu:focus-within {
+  visibility: visible;
+}
+
+.folder-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.folder-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.folder-form input {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid #e4e2de;
+  border-radius: 6px;
+}
+
+.icon-picker legend {
+  padding: 0 0.25rem;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.icon-option {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #374151;
+  cursor: pointer;
+}
+
+.icon-option:hover {
+  background: #f0efed;
+}
+
+.icon-option.selected {
+  border-color: #166534;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.picker-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.picker-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker-list button:hover:not(:disabled) {
+  background: #f0efed;
+}
+
+.picker-list button:disabled {
+  color: #9ca3af;
+  opacity: 1;
+}

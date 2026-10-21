@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Readme.md" />
+  </Folder>
+  <Project Path="VLinks.API/VLinks.API.csproj" />
+  <Project Path="VLinks.Application/VLinks.Application.csproj" />
+  <Project Path="VLinks.Domain/VLinks.Domain.csproj" />
+  <Project Path="VLinks.Infrastructure/VLinks.Infrastructure.csproj" />
+</Solution>
