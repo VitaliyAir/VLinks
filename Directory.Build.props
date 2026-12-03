@@ -1,0 +1,20 @@
+<Project>
+
+  <!--
+    Версия backend'а VLinks (API/Application/Domain/Infrastructure).
+    Источник истины — VLinks.API/version.txt: файл лежит в контексте сборки API,
+    поэтому версия одинаковая и локально, и в Docker-образе, без build-arg'ов.
+    Инкремент и релиз: scripts/release.ps1 (движок — ../VDocker/scripts/release.ps1).
+    Значение попадает в AssemblyInformationalVersion (вместе с +<sha> коммита) и
+    отдаётся через GET /api/version.
+
+    Версия UI живёт отдельно: VLinks.UIReact/version.txt (её читает Dockerfile label).
+  -->
+  <PropertyGroup>
+    <VersionFile Condition="'$(VersionFile)' == ''">$(MSBuildThisFileDirectory)VLinks.API/version.txt</VersionFile>
+    <AppVersion Condition="Exists('$(VersionFile)')">$([System.IO.File]::ReadAllText('$(VersionFile)').Trim())</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">0.0.0</AppVersion>
+    <Version>$(AppVersion)</Version>
+  </PropertyGroup>
+
+</Project>
