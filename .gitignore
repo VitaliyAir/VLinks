@@ -14,6 +14,7 @@ secrets.json
 *.pem
 *.key
 appsettings.Local.json
+*data_sensitive*
 
 # OS
 Thumbs.db
